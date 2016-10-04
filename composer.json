@@ -1,0 +1,15 @@
+{
+    "name": "portailpro/paginator-bundle",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Portailpro\\PaginatorBundle\\": ""
+        }
+    },
+    "require": {
+        "php": ">=5.6",
+        "symfony/framework-bundle": "~3.0",
+        "doctrine/doctrine-bundle": "^1.6"
+    }
+}

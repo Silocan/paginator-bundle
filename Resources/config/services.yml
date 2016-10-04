@@ -1,0 +1,18 @@
+parameters:
+    portailpro.paginator.max_items_per_page: 10
+    portailpro.paginator.page_parameter_name: "page"
+
+services:
+    portailpro.paginator:
+        class: Portailpro\PaginatorBundle\Paginator\Paginator
+        arguments: 
+            - "@router"
+            - "%portailpro.paginator.max_items_per_page%"
+            - "%portailpro.paginator.page_parameter_name%"
+
+    portailpro.paginator.twig_extension:
+        class: Portailpro\PaginatorBundle\Twig\PaginatorExtension
+        public: false
+        tags:
+            - { name: twig.extension }
+

@@ -1,0 +1,29 @@
+{% if paginator.nbPages > 1 %}
+    <div class="row">
+            <ul class="pagination">
+                {% if not paginator.isFirstPage %}
+                <li class="pagination-item">
+                    <a href="{{ paginator.getPreviousRoute(route, route_parameters) }}">
+                        &lt;
+                    </a>
+                </li>
+                {% endif %}
+
+                {#display p numbers only from p-3 to p+3 but don't go <1 or >pages_count#}
+                {% for p in range(max(paginator.currentPage - 3, 1), min(paginator.currentPage + 3, paginator.nbPages)) %}
+                <li class="pagination-item{% if p == paginator.currentPage %} active{% endif %}">
+                    <a href="{{ paginator.getRoute(p, route, route_parameters) }}">{{ p }}</a>
+                </li>
+                {% endfor %}
+
+                {% if not paginator.isLastPage %}
+                <li class="pagination-item">
+                    <a href="{{ paginator.getNextRoute(route, route_parameters) }}">
+                        &gt;
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+    </div>
+{% endif %}
+
