@@ -18,7 +18,7 @@ class PaginatorExtension extends \Twig_Extension
 
     public function render(\Twig_Environment $twig, Paginator $paginator, $route = null, array $route_parameters = null)
     {
-        return $twig->render('PortailproPaginatorBundle::paginator.html.twig', [
+        return $twig->render('@PortailproPaginator/paginator.html.twig', [
             'paginator' => $paginator,
             'route' => $route,
             'route_parameters' => $route_parameters,
